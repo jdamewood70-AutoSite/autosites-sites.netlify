@@ -17,7 +17,7 @@
 # ───────────────────────────────────────────────────────────────────────────
 
 [functions]
-   directory = "functions"
+   directory = "netlify/functions"
 
 [[redirects]]
   from = "/*"

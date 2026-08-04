@@ -1,0 +1,26 @@
+# netlify.toml  —  FOR THE DEDICATED "autosite-sites" SITE ONLY
+# ───────────────────────────────────────────────────────────────────────────
+# This is NOT the autosite-system netlify.toml. Put this in a NEW, separate
+# deploy whose only job is serving customer sites at *.autosite.website.
+#
+# The folder you deploy as "autosite-sites" needs just two files:
+#     netlify.toml                       (this file, renamed to netlify.toml)
+#     netlify/functions/serve-site.js    (the unified serve-site)
+#
+# The catch-all below sends EVERY request on this site to serve-site, which
+# reads the subdomain from the Host header. force=true is required so it fires
+# even for "/" (there's no real page here — this site only serves DB sites).
+#
+# Set these env vars on this site (Site settings > Environment variables):
+#     SUPABASE_URL
+#     SUPABASE_SERVICE_ROLE_KEY
+# ───────────────────────────────────────────────────────────────────────────
+
+[functions]
+   directory = "functions"
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/serve-site"
+  status = 200
+  force = true
